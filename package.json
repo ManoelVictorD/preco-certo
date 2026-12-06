@@ -32,7 +32,7 @@
     "vitest": "^3.2.6"
   },
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.12"
   },
   "name": "preco-certo",
   "private": true,
@@ -51,3 +51,4 @@
     "tinypool": "2.2.0"
   }
 }
+

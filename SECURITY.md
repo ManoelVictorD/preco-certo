@@ -29,3 +29,20 @@ o pipeline de CI (incluindo o deploy no GitHub Pages).
   (recurso previsto no roadmap) antes de trocar de aparelho.
 - O app nunca pede senha, Pix ou dado de pagamento: qualquer tela que peça isso
   não é o Preço Certo.
+
+## Resposta a incidente
+
+Se uma vulnerabilidade ou incidente for encontrado neste projeto:
+
+1. **Quem age:** o mantenedor (Manoel Victor Duarte) — reporte privado
+   conforme a seção acima; nada é divulgado antes da correção.
+2. **Conter:** remover ou neutralizar a causa (reverter o commit, corrigir a
+   dependência, invalidar o que houver); se houver segredo exposto, revogar
+   e trocar imediatamente.
+3. **Prazo:** vulnerabilidade crítica em até 24h; alta em até 7 dias;
+   demais conforme a severidade (resposta ao reporte em até 5 dias úteis).
+4. **Comunicar:** avisar quem usa o projeto (CHANGELOG/README/advisory do
+   GitHub) quando houver impacto em quem usa.
+5. **Registrar:** anotar o ocorrido e a correção no THREAT-MODEL
+   (`docs/THREAT-MODEL.md`) — o que aconteceu, o que foi feito e o que
+   impede que aconteça de novo.

@@ -61,8 +61,39 @@ simplesmente não existe neste projeto.
    < 4.1.11); o fix exige vitest 4.1.12 (major). Aceito por enquanto: é
    devDependency (só roda nos testes, nunca no site nem no build de
    produção) e o audit bloqueante é só alta/crítica, então não trava o
-   CI. Revisitar quando o vitest 4.x for avaliado.
+   CI. Revisitar quando o vitest 4.x for avaliado. Prazo máximo: 31/12/2026 (revisão mensal da baseline).
 6. **Advisories MEDIUM/LOW transitórios de dev (glob, minimatch).** Afetam
    só a toolchain de build/teste, nunca o bundle; os fixes exigem majors
    transitórios. Aceito: o audit bloqueante (high+) passa; acompanhamento
-   pelo Dependabot.
+   pelo Dependabot. Inclui GHSA-3g3m-2fjr-6pw4 (glob 11.1.0, MEDIUM, AbortSignal bypass — o Dependabot não abriu alerta para ele; o Scorecard/OSV o lista). Prazo máximo: 31/12/2026 (revisão mensal da baseline).
+
+## Conformidade — baseline v2.1 (pente fino final 2026-12-06)
+
+Verificação item a item (A1–A28 + §3) em 2026-12-06. Itens com
+ressalva documentada abaixo; o restante passa sem ressalva.
+
+- **Scorecard (A18):** workflow verde; checks abaixo de 10 em 06/12/2026:
+  - Maintained 0 — repositório criado há menos de 90 dias; resolve sozinho com o tempo.
+  - CodeReview 0 — 0 changesets aprovados por revisão; por decisão (A15: sem exigência de PR, para não quebrar push via API/bot).
+  - Fuzzing 0 — N/A: site estático, sem alvo fuzzável (sem servidor nem parser de rede).
+  - CIIBestPractices 0 — selo OpenSSF Best Practices não solicitado (P2, processo externo; avaliar depois).
+  - PinnedDependencies 8 — `pip install semgrep` sem hash (o Scorecard exige hash); todas as Actions estão fixadas por SHA (A17). Melhoria P2: avaliar instalação do Semgrep com hash.
+  - SAST 9 — 14 de 16 commits cobertos por SAST (commits anteriores à entrada do SAST); sobe sozinho com novos commits.
+  - Vulnerabilities 4 — 6 advisories MEDIUM abertos (vitest/mocker, glob, minimatch), documentados em "Riscos aceitos" acima; sobe quando os majors forem avaliados.
+- **SBOM (A25):** sem releases no GitHub — o deploy é o build do Pages
+  a partir do lockfile versionado, que lista todas as dependências com
+  versão e hash de integridade (é o inventário de componentes do artefato
+  publicado). Sem artefato de release para anexar SBOM; motivo registrado.
+- **Plano de incidente (A26):** ver `SECURITY.md`, seção "Resposta a
+  incidente" (quem, conter, prazo, comunicar, registrar).
+- **Domínio (A27):** N/A — o projeto não tem domínio próprio (publicado
+  no subdomínio padrão do GitHub Pages).
+- **Monitoramento (A28):** workflow `.github/workflows/uptime.yml`
+  (diário, 07:00 BRT) verifica HTTP 200 do site publicado; falha do run
+  notifica o dono do repositório. Alertas do GitHub (Dependabot, code
+  scanning, secret scanning) ativos.
+- **Padrões não-provedor + validity checks (A5):** tentativa de habilitar
+  via API em 06/12/2026 retornou HTTP 200 sem alterar os status
+  (continuam `disabled`) — não há padrão customizado definido, então não
+  há o que verificar; reavaliar via interface do GitHub se um padrão
+  customizado for criado.

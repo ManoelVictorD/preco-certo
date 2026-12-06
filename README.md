@@ -103,6 +103,19 @@ Multiusuário/login, controle de estoque, pagamento (Pix/cartão), rota de entre
 - Dependabot + `npm audit` no CI; Gitleaks com varredura de histórico completo; Trivy nas dependências.
 - Modelo de ameaça em [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md). Para reportar uma vulnerabilidade, veja [`SECURITY.md`](SECURITY.md).
 
+## Próximos passos / Roadmap (v2)
+
+A v1 é a versão recomendada; as expansões abaixo já estão definidas e documentadas (sem promessa de prazo):
+
+- **Exportar/importar backup (JSON)** — os dados vivem no navegador; sem backup, trocar de aparelho apaga tudo. Prioridade máxima.
+- **Editar ingrediente/receita** (hoje só criar/excluir).
+- **Foto da receita** (anexo local, sem upload).
+- **Relatório do mês** — lucro por receita e por cliente, exportar CSV.
+- **Testes e2e (Playwright)** — fluxo completo offline no CI.
+- **Lembrete de reprecificar** — quando o preço de um ingrediente muda, as receitas que usam ele mostram o novo custo.
+
+Detalhes em [`docs/architecture.md`](docs/architecture.md).
+
 ## Licença
 
 MIT — veja [`LICENSE`](LICENSE).

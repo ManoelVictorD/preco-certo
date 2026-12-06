@@ -39,7 +39,7 @@ simplesmente não existe neste projeto.
 | Navegador | CSP via `<meta>` (`default-src 'self'`; tudo `'self'`); `Referrer-Policy: strict-origin-when-cross-origin` via `<meta>`; sem script/fonte/imagem de terceiros em runtime; o link `wa.me` é só navegação (não consta no `connect-src`) |
 | Dependências | Lockfile versionado; Dependabot (npm + Actions); `npm audit` no CI; Trivy (HIGH/CRITICAL) no CI |
 | Segredos | Nenhum segredo existe no projeto; Gitleaks com varredura de histórico completo no CI (bloqueante) |
-| Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima (`contents: read`, `pages: write`, `id-token: write`) |
+| Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima (`contents: read`, `pages: write`, `id-token: write`); branch `main` protegida (status checks obrigatórios do CI — lint+testes+build, Gitleaks, Trivy, Semgrep, CodeQL — sem exigência de PR; force-push e deleção bloqueados) |
 | Privacidade | Sem analytics, sem rastreador; fontes auto-hospedadas (sem Google Fonts em runtime); link `wa.me` só abre o WhatsApp — nada é enviado sem a usuária tocar |
 | Dados | Backup/exportação é o item 1 do roadmap (hoje a mitigação é o aviso no README + SECURITY.md) |
 | Acessibilidade | Labels em todos os inputs, contraste ≥ 4.5:1 (teal/âmbar sobre navy), navegação por teclado, `role="alert"`/`role="status"`, skip link, `prefers-reduced-motion` |

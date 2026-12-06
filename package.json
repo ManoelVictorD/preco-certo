@@ -20,7 +20,7 @@
     "@vitejs/plugin-react": "5.1.2",
     "@vitest/coverage-v8": "^3.2.6",
     "dexie-react-hooks": "^4.4.0",
-    "eslint": "9.39.1",
+    "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.0",
     "jsdom": "27.4.0",

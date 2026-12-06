@@ -112,7 +112,7 @@ export function RecipeForm({
 
   if (ingredients.length === 0) {
     return (
-      <p className="text-sm text-slate-300">
+      <p className="text-sm text-ink-soft">
         Cadastre ao menos um ingrediente na aba <strong>Ingredientes</strong> antes de criar uma
         receita.
       </p>
@@ -163,7 +163,7 @@ export function RecipeForm({
       </div>
 
       <fieldset className="space-y-3">
-        <legend className="text-sm font-semibold text-slate-200">Ingredientes da receita</legend>
+        <legend className="text-sm font-semibold text-ink">Ingredientes da receita</legend>
         {items.map((item) => {
           const ingredient = byId.get(Number(item.ingredientId));
           const baseLabel = ingredient
@@ -225,20 +225,20 @@ export function RecipeForm({
           + Adicionar ingrediente
         </Button>
         {errors.items && (
-          <p role="alert" className="text-xs font-semibold text-amber-400">
+          <p role="alert" className="text-xs font-semibold text-terra-dark">
             {errors.items}
           </p>
         )}
       </fieldset>
 
       {preview !== null && (
-        <p role="status" className="rounded-xl bg-slate-950 p-3 text-sm text-slate-200">
-          Custo por porção: <strong className="text-teal-300">{formatBRL(preview)}</strong> (com o
+        <p role="status" className="rounded-xl bg-peach-soft p-3 text-sm text-ink">
+          Custo por porção: <strong className="text-terra tabular-nums">{formatBRL(preview)}</strong> (com o
           custo fixo rateado)
         </p>
       )}
       {saved && (
-        <p role="status" className="text-sm font-semibold text-teal-300">
+        <p role="status" className="text-sm font-semibold text-herb">
           Receita salva.
         </p>
       )}

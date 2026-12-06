@@ -42,40 +42,40 @@ export function MarginSimulator({
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-700/60 bg-slate-950 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="rounded-2xl border border-line bg-paper p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">
             Custo por porção
           </p>
-          <p className="mt-1 font-display text-2xl font-extrabold text-slate-100">
+          <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-ink">
             {formatBRL(costCents)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-ink-soft">
             {recipe.name} · rende {recipe.servings} porções
           </p>
         </div>
-        <div className="rounded-2xl border border-teal-400/40 bg-teal-400/10 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-teal-200">
+        <div className="rounded-2xl border border-terra/40 bg-peach-soft p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-terra-dark">
             Preço sugerido
           </p>
-          <p className="mt-1 font-display text-2xl font-extrabold text-teal-300">
+          <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-terra">
             {suggested !== null ? formatBRL(suggested) : '—'}
           </p>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-ink-soft">
             {marginValid
               ? `Margem de ${marginValue}% sobre o preço · lucro de ${suggested !== null ? formatBRL(profitCents(suggested, costCents)) : '—'} por porção`
               : 'Informe uma margem válida (0 a 99,99%).'}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-700/60 bg-slate-950 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="rounded-2xl border border-line bg-paper p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">
             Margem real do sugerido
           </p>
-          <p className="mt-1 font-display text-2xl font-extrabold text-slate-100">
+          <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-ink">
             {suggested !== null
               ? `${marginOnPricePercent(suggested, costCents).toFixed(1).replace('.', ',')}%`
               : '—'}
           </p>
-          <p className="mt-0.5 text-xs text-slate-400">O arredondamento para cima pode elevar a margem.</p>
+          <p className="mt-0.5 text-xs text-ink-soft">O arredondamento para cima pode elevar a margem.</p>
         </div>
       </div>
 
@@ -112,7 +112,7 @@ export function MarginSimulator({
         <div
           role="status"
           className={`rounded-xl p-4 text-sm ${
-            simulation.isProfitable ? 'bg-teal-400/10 text-teal-200' : 'bg-amber-400/10 text-amber-200'
+            simulation.isProfitable ? 'bg-herb-soft text-herb' : 'bg-[#FEF2F2] text-[#B91C1C]'
           }`}
         >
           Vendendo a <strong>{formatBRL(simulation.priceCents)}</strong>, o lucro é de{' '}
@@ -127,7 +127,7 @@ export function MarginSimulator({
           href={buildWhatsAppLink(shareText)}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-400 px-4 py-2.5 text-sm font-bold text-navy-950 transition-colors hover:bg-teal-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-herb px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#365314] focus:outline-none focus-visible:ring-2 focus-visible:ring-terra"
         >
           Compartilhar preço no WhatsApp
         </a>

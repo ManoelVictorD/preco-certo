@@ -105,7 +105,7 @@ export function IngredientForm({ onAdd }: { onAdd: (data: IngredientFormData) =>
         />
       </Field>
       {saved && (
-        <p role="status" className="text-sm font-semibold text-teal-300">
+        <p role="status" className="text-sm font-semibold text-herb">
           Ingrediente salvo.
         </p>
       )}

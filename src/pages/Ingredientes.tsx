@@ -22,7 +22,7 @@ export function IngredientesPage({
     <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
       <Card>
         <h2 className="mb-1 font-display text-lg font-extrabold">Novo ingrediente</h2>
-        <p className="mb-4 text-sm text-slate-400">
+        <p className="mb-4 text-sm text-ink-soft">
           Cadastre o que você comprou, com o preço pago. O app converte tudo para gramas, ml ou
           unidades.
         </p>
@@ -33,7 +33,7 @@ export function IngredientesPage({
           Sua biblioteca ({ingredients.length})
         </h2>
         {ingredients.length === 0 ? (
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-ink-soft">
             Nenhum ingrediente ainda. Cadastre o primeiro ao lado — ou toque em “Carregar exemplo”
             no topo para ver o app funcionando com brigadeiro gourmet.
           </p>
@@ -42,11 +42,11 @@ export function IngredientesPage({
             {ingredients.map((ingredient) => (
               <li
                 key={ingredient.id}
-                className="flex items-center justify-between gap-2 rounded-xl bg-slate-950 px-3 py-2.5"
+                className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2.5"
               >
                 <div>
-                  <p className="font-semibold text-slate-100">{ingredient.name}</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="font-semibold text-ink">{ingredient.name}</p>
+                  <p className="text-xs text-ink-soft">
                     {formatBRL(ingredient.priceCents)} por{' '}
                     {ingredient.purchaseQtyBase >= 1000
                       ? `${ingredient.purchaseQtyBase / 1000} ${ingredient.purchaseUnit}`

@@ -1,11 +1,19 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-navy-950: #0a1628;
-  --color-navy-900: #0f2140;
-  --color-teal-400: #00d4b8;
-  --color-amber-400: #ffb020;
-  --font-display: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+  --color-paper: #faf6f0; /* fundo — papel creme */
+  --color-card: #fffdf9; /* cards */
+  --color-peach: #fed7aa; /* superfícies de destaque */
+  --color-peach-soft: #ffedd5; /* destaque suave (fundo de preço sugerido) */
+  --color-terra: #c2410c; /* primária — botões, destaques */
+  --color-terra-dark: #9a3412; /* hover + texto de alerta sobre claro */
+  --color-herb: #3f6212; /* secundário — preços, confirmações */
+  --color-herb-soft: #ecfccb; /* fundo de confirmação/lucro */
+  --color-ink: #292524; /* texto */
+  --color-ink-soft: #57534e; /* texto secundário */
+  --color-line: #e7e5e4; /* bordas */
+  --color-line-warm: #d6d3d1; /* bordas de campos */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
 }
 
@@ -13,8 +21,21 @@ html {
   font-family: var(--font-sans);
 }
 
+body {
+  background-color: #faf6f0;
+  /* Textura sutil de caderno: grade de pontos quase invisível sobre o papel. */
+  background-image: radial-gradient(rgba(41, 37, 36, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: #292524;
+}
+
 .font-display {
   font-family: var(--font-display);
+}
+
+::selection {
+  background: #fed7aa;
+  color: #292524;
 }
 
 @media (prefers-reduced-motion: reduce) {

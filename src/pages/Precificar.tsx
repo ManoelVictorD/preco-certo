@@ -20,11 +20,11 @@ export function PrecificarPage({
     <div className="space-y-6">
       <Card>
         <label className="block">
-          <span className="mb-1 block text-sm font-semibold text-slate-200">
+          <span className="mb-1 block text-sm font-semibold text-ink">
             Escolha a receita para precificar
           </span>
           <select
-            className="w-full rounded-xl border border-slate-600 bg-slate-950 px-3 py-2.5 text-slate-100 focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-400/40"
+            className="w-full rounded-xl border border-line-warm bg-white px-3 py-2.5 text-ink focus:border-terra focus:outline-none focus:ring-2 focus:ring-terra/30"
             value={selectedId}
             onChange={(event) => setSelectedId(event.target.value)}
           >
@@ -40,7 +40,7 @@ export function PrecificarPage({
       {recipe && cost !== null && <MarginSimulator recipe={recipe} costCents={cost} />}
       {recipe && cost === null && (
         <Card>
-          <p className="text-sm text-amber-300">
+          <p className="text-sm font-semibold text-terra-dark">
             Não foi possível calcular o custo desta receita: um ingrediente dela não existe mais.
             Recrie a receita na aba Receitas.
           </p>
@@ -48,7 +48,7 @@ export function PrecificarPage({
       )}
       {!recipe && recipes.length === 0 && (
         <Card>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-ink-soft">
             Cadastre uma receita primeiro — ou toque em “Carregar exemplo” no topo para ver o app
             funcionando com brigadeiro gourmet.
           </p>

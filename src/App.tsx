@@ -32,20 +32,20 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-navy-950 text-slate-100">
+    <div className="min-h-screen bg-paper text-ink">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-amber-400 focus:px-4 focus:py-2 focus:font-bold focus:text-navy-950"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-terra focus:px-4 focus:py-2 focus:font-bold focus:text-white"
       >
         Pular para o conteúdo
       </a>
-      <header className="border-b border-slate-800 bg-navy-900/80">
+      <header className="border-b border-line bg-card">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <div>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-50">
-              Preço <span className="text-teal-400">Certo</span>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink">
+              Preço <span className="text-terra">Certo</span>
             </h1>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-ink-soft">
               O preço certo de cada porção — custo exato, margem e lucro, offline.
             </p>
           </div>
@@ -55,7 +55,7 @@ export default function App() {
             </Button>
           )}
           {seeded && (
-            <p role="status" className="text-sm font-semibold text-teal-300">
+            <p role="status" className="text-sm font-semibold text-herb">
               Exemplo carregado — veja na aba Precificar.
             </p>
           )}
@@ -68,10 +68,10 @@ export default function App() {
                 role="tab"
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
-                className={`rounded-full px-4 py-2 text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                className={`rounded-full px-4 py-2 text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-terra ${
                   tab === t.id
-                    ? 'bg-teal-400 text-navy-950'
-                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                    ? 'bg-terra text-white'
+                    : 'bg-white border border-line-warm text-ink-soft hover:bg-peach-soft'
                 }`}
               >
                 {t.label}
@@ -97,7 +97,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mx-auto max-w-5xl px-4 pb-8 text-center text-xs text-slate-500">
+      <footer className="mx-auto max-w-5xl px-4 pb-8 text-center text-xs text-ink-soft">
         <p>
           Seus dados ficam só neste aparelho — nada é enviado para nenhum servidor. Funciona sem
           internet depois do primeiro carregamento.

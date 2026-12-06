@@ -138,7 +138,7 @@ export function OrdersPanel({
 
   if (recipes.length === 0) {
     return (
-      <p className="text-sm text-slate-300">
+      <p className="text-sm text-ink-soft">
         Cadastre ao menos uma receita na aba <strong>Receitas</strong> antes de registrar pedidos.
       </p>
     );
@@ -148,11 +148,11 @@ export function OrdersPanel({
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-3">
         <Stat label="Pedidos hoje" value={String(today.count)} />
-        <Stat label="Vendas hoje" value={formatBRL(today.revenue)} accent="teal" />
+        <Stat label="Vendas hoje" value={formatBRL(today.revenue)} accent="herb" />
         <Stat
           label="Lucro hoje"
           value={formatBRL(today.profit)}
-          accent={today.profit >= 0 ? 'teal' : 'red'}
+          accent={today.profit >= 0 ? 'herb' : 'red'}
         />
       </div>
 
@@ -216,13 +216,13 @@ export function OrdersPanel({
             </div>
           </div>
           {selectedCost !== undefined && (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-ink-soft">
               Custo por porção: {formatBRL(selectedCost)} · preço sugerido (30%):{' '}
               {formatBRL(suggestedPriceCents(selectedCost, 30))}
             </p>
           )}
           {errors.line && (
-            <p role="alert" className="text-xs font-semibold text-amber-400">
+            <p role="alert" className="text-xs font-semibold text-terra-dark">
               {errors.line}
             </p>
           )}
@@ -231,12 +231,12 @@ export function OrdersPanel({
               {lines.map((line, index) => {
                 const recipe = recipes.find((r) => r.id === line.recipeId);
                 return (
-                  <li key={index} className="flex justify-between gap-2 rounded-lg bg-slate-950 px-3 py-2">
+                  <li key={index} className="flex justify-between gap-2 rounded-lg border border-line bg-paper px-3 py-2">
                     <span>
                       {line.quantity}× {recipe?.name ?? 'Receita'} — {formatBRL(line.unitPriceCents)}{' '}
                       cada
                     </span>
-                    <span className="font-semibold text-teal-300">
+                    <span className="font-semibold text-herb tabular-nums">
                       {formatBRL(line.unitPriceCents * line.quantity)}
                     </span>
                   </li>
@@ -245,8 +245,8 @@ export function OrdersPanel({
             </ul>
           )}
           {draftTotals && (
-            <p role="status" className="rounded-xl bg-slate-950 p-3 text-sm">
-              Lucro deste pedido: <strong className="text-teal-300">{formatBRL(draftTotals.profitCents)}</strong>{' '}
+            <p role="status" className="rounded-xl bg-peach-soft p-3 text-sm">
+              Lucro deste pedido: <strong className="text-herb tabular-nums">{formatBRL(draftTotals.profitCents)}</strong>{' '}
               (vendas {formatBRL(draftTotals.revenueCents)} − custos{' '}
               {formatBRL(draftTotals.costCents)})
             </p>
@@ -262,12 +262,12 @@ export function OrdersPanel({
             />
           </Field>
           {errors.items && (
-            <p role="alert" className="text-xs font-semibold text-amber-400">
+            <p role="alert" className="text-xs font-semibold text-terra-dark">
               {errors.items}
             </p>
           )}
           {saved && (
-            <p role="status" className="text-sm font-semibold text-teal-300">
+            <p role="status" className="text-sm font-semibold text-herb tabular-nums">
               Pedido registrado.
             </p>
           )}
@@ -280,7 +280,7 @@ export function OrdersPanel({
       <Card>
         <h3 className="mb-4 font-display text-lg font-extrabold">Pedidos</h3>
         {orders.length === 0 ? (
-          <p className="text-sm text-slate-400">Nenhum pedido ainda.</p>
+          <p className="text-sm text-ink-soft">Nenhum pedido ainda.</p>
         ) : (
           <ul className="space-y-3">
             {orders.map((order) => {
@@ -294,17 +294,17 @@ export function OrdersPanel({
               return (
                 <li
                   key={order.id}
-                  className="rounded-xl border border-slate-700/60 bg-slate-950 p-4"
+                  className="rounded-xl border border-line bg-paper p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <p className="font-semibold text-slate-100">
+                      <p className="font-semibold text-ink">
                         {order.customer}{' '}
-                        <span className="text-xs font-normal text-slate-400">
+                        <span className="text-xs font-normal text-ink-soft">
                           · {new Date(order.createdAt).toLocaleString('pt-BR')}
                         </span>
                       </p>
-                      <p className="text-sm text-slate-300">
+                      <p className="text-sm text-ink-soft">
                         {order.items
                           .map((item) => {
                             const recipe = recipes.find((r) => r.id === item.recipeId);
@@ -312,13 +312,13 @@ export function OrdersPanel({
                           })
                           .join(' · ')}
                       </p>
-                      {order.note && <p className="text-xs text-slate-400">Obs.: {order.note}</p>}
+                      {order.note && <p className="text-xs text-ink-soft">Obs.: {order.note}</p>}
                     </div>
                     <div className="text-right">
-                      <p className="font-display font-extrabold text-teal-300">
+                      <p className="font-display font-extrabold tabular-nums text-herb">
                         {formatBRL(totals.revenueCents)}
                       </p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-ink-soft">
                         lucro {formatBRL(totals.profitCents)}
                       </p>
                     </div>
@@ -333,7 +333,7 @@ export function OrdersPanel({
                     <Button variant="danger" onClick={() => onDelete(order)}>
                       Excluir
                     </Button>
-                    <span className="ml-auto self-center rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300">
+                    <span className={`ml-auto self-center rounded-full px-3 py-1 text-xs font-semibold ${order.status === 'entregue' ? 'bg-herb-soft text-herb' : 'bg-peach-soft text-terra-dark'}`}>
                       {order.status === 'entregue' ? 'Entregue' : 'Aberto'}
                     </span>
                   </div>

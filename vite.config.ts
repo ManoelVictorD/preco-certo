@@ -11,7 +11,7 @@ export default defineConfig({
     VitePWA({
       includeAssets: ['icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'],
       manifest: {
-        background_color: '#0A1628',
+        background_color: '#FAF6F0',
         description:
           'Preço certo por porção para quem vende comida de casa — custo exato, margem e preço sugerido, offline, em pt-BR.',
         display: 'standalone',
@@ -39,7 +39,7 @@ export default defineConfig({
         name: 'Preço Certo',
         short_name: 'Preço Certo',
         start_url: '/preco-certo/',
-        theme_color: '#0A1628',
+        theme_color: '#C2410C',
       },
       registerType: 'autoUpdate',
       workbox: {

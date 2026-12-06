@@ -36,7 +36,7 @@ simplesmente não existe neste projeto.
 |---|---|
 | Cálculo | Centavos inteiros (nunca float para R$); mili-centavos nos intermediários; preço sugerido com teto; 80 testes automatizados, incluindo o exemplo do brigadeiro verificado à mão |
 | Entrada | Validação Zod em todo formulário (números ≥ 0, texto com limite); `inputMode` adequado; sem `eval`, sem `dangerouslySetInnerHTML` |
-| Navegador | CSP via `<meta>` (`default-src 'self'`; `connect-src` só `self` + `wa.me`); `frame-ancestors 'none'`; sem script/fonte/imagem de terceiros em runtime |
+| Navegador | CSP via `<meta>` (`default-src 'self'`; tudo `'self'`); `Referrer-Policy: strict-origin-when-cross-origin` via `<meta>`; sem script/fonte/imagem de terceiros em runtime; o link `wa.me` é só navegação (não consta no `connect-src`) |
 | Dependências | Lockfile versionado; Dependabot (npm + Actions); `npm audit` no CI; Trivy (HIGH/CRITICAL) no CI |
 | Segredos | Nenhum segredo existe no projeto; Gitleaks com varredura de histórico completo no CI (bloqueante) |
 | Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima (`contents: read`, `pages: write`, `id-token: write`) |
@@ -56,3 +56,13 @@ simplesmente não existe neste projeto.
    do app. Mitigação: mesmo backup da v2.
 4. **Trivy só cobre dependências conhecidas.** Zero-day em dependência não é
    detectado. Mitigação: Dependabot contínuo + poucas dependências diretas.
+5. **@vitest/mocker — MEDIUM (GHSA-82fw-gwwq-j7x9 e GHSA-qxg6-89mg-rqv8).**
+   Path Traversal / injeção de mock no vitest 3.2.6 (faixa >= 2.1.0,
+   < 4.1.11); o fix exige vitest 4.1.12 (major). Aceito por enquanto: é
+   devDependency (só roda nos testes, nunca no site nem no build de
+   produção) e o audit bloqueante é só alta/crítica, então não trava o
+   CI. Revisitar quando o vitest 4.x for avaliado.
+6. **Advisories MEDIUM/LOW transitórios de dev (glob, minimatch).** Afetam
+   só a toolchain de build/teste, nunca o bundle; os fixes exigem majors
+   transitórios. Aceito: o audit bloqueante (high+) passa; acompanhamento
+   pelo Dependabot.

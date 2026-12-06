@@ -1,1 +1,52 @@
-{"dependencies":{"@fontsource-variable/inter":"^5.3.0","@fontsource-variable/montserrat":"^5.3.0","dexie":"4.2.1","react":"19.2.1","react-dom":"19.2.1","zod":"4.3.4"},"description":"Preço certo por porção para quem vende comida de casa — custo exato, margem e preço sugerido, offline, em pt-BR. PWA.","devDependencies":{"@eslint/js":"9.39.2","@tailwindcss/vite":"4.1.17","@testing-library/jest-dom":"6.9.1","@testing-library/react":"16.3.0","@testing-library/user-event":"14.6.1","@types/react":"19.2.7","@types/react-dom":"19.2.3","@vitejs/plugin-react":"5.1.2","@vitest/coverage-v8":"3.2.4","dexie-react-hooks":"^4.4.0","eslint":"9.39.1","eslint-plugin-react-hooks":"7.0.1","globals":"16.5.0","jsdom":"27.4.0","tailwindcss":"4.1.17","typescript":"5.9.3","typescript-eslint":"8.48.1","vite":"6.4.1","vite-plugin-pwa":"1.2.0","vitest":"3.2.4"},"engines":{"node":">=20.19"},"name":"preco-certo","private":true,"scripts":{"build":"tsc --noEmit && vite build","dev":"vite","lint":"eslint .","preview":"vite preview","test":"vitest run","test:watch":"vitest","typecheck":"tsc --noEmit"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/montserrat": "^5.3.0",
+    "dexie": "4.2.1",
+    "react": "19.2.1",
+    "react-dom": "19.2.1",
+    "zod": "4.3.4"
+  },
+  "description": "Pre\u00e7o certo por por\u00e7\u00e3o para quem vende comida de casa \u2014 custo exato, margem e pre\u00e7o sugerido, offline, em pt-BR. PWA.",
+  "devDependencies": {
+    "@eslint/js": "9.39.2",
+    "@tailwindcss/vite": "4.1.17",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.2",
+    "@vitest/coverage-v8": "3.2.4",
+    "dexie-react-hooks": "^4.4.0",
+    "eslint": "9.39.1",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "globals": "16.5.0",
+    "jsdom": "27.4.0",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.1",
+    "vite": "6.4.1",
+    "vite-plugin-pwa": "1.2.0",
+    "vitest": "3.2.4"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "name": "preco-certo",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "overrides": {
+    "tinypool": "2.2.0"
+  }
+}

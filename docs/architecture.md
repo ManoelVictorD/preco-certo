@@ -86,6 +86,7 @@ cálculo é função pura: mesmas entradas, mesma saída — testável sem naveg
 | 7 | Tailwind v4 + fontes auto-hospedadas (Fontsource) | Google Fonts em runtime | Offline-first e sem enviar dado a terceiro em runtime |
 | 8 | CSP via `<meta>` | Cabeçalhos de segurança no servidor | GitHub Pages não aceita cabeçalho customizado |
 | 9 | Sem testes e2e na v1 | Playwright no CI | Vitest cobre a lógica crítica; e2e é roadmap (ver abaixo) |
+| 10 | Override `tinypool` → 2.2.0 (npm `overrides`) | Subir Vitest 3 → 4 (o npm 10.9 quebra o grafo de peers do Vitest 4 nesta VM) ou aceitar 2 CVEs críticos | O Vitest 3.2.4 traz `tinypool` 1.1.1, com 2 CVEs críticos de prototype pollution → RCE (CVE-2026-104848, CVE-2026-104849), sem correção na linha 1.x. O override força a linha 2.x corrigida; os 80 testes passam com ela. Reavaliar ao subir o Vitest para a v4+ |
 
 ## Próximos passos / Roadmap
 

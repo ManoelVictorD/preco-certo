@@ -122,11 +122,21 @@ ressalva documentada abaixo; o restante passa sem ressalva.
 - **Dependabot MEDIUM:** vitest 3.2.6 → 4.1.12 (alertas #1–#3, ver item 5
   de "Riscos aceitos"); glob/minimatch via `workbox-build` permanecem
   (ver item 6).
-- **Scorecard (A18):** os alertas SASTID, VulnerabilitiesID e
-  PinnedDependenciesID de 06/12/2026 eram do scan anterior ao pente fino
-  (criados 17:42, antes das correções da noite); re-verificar após o
-  re-run do Scorecard desta correção. Fuzzing, CIIBestPractices,
-  Maintained e CodeReview seguem estruturais (ver seção v2.1 acima).
+- **Scorecard (A18) — re-verificado 2026-12-07:** re-run do Scorecard
+  (run 47821204719, 12:32 UTC) concluído com sucesso sobre o HEAD
+  e2d602c3. Os alertas de 06/12/2026 NÃO eram detecção desatualizada —
+  foram atualizados pelo novo scan e permanecem abertos com o motivo
+  real: SAST 9 (14 de 16 commits cobertos por SAST — os 2 restantes são
+  anteriores à entrada do SAST; sobe sozinho com novos commits),
+  Vulnerabilities 6 (4 advisories MEDIUM: glob/minimatch, ver item 6 de
+  "Riscos aceitos" — inclui o GHSA-3g3m-2fjr-6pw4, que o Dependabot não
+  abriu como alerta), PinnedDependencies 9 (`pipx install semgrep`
+  sem hash no `ci.yml:93`; todas as Actions estão fixadas por SHA —
+  melhoria: instalar o Semgrep com hash fixo, via requirements com
+  `--require-hashes` ou imagem Docker fixada por digest), Fuzzing 0,
+  CIIBestPractices 0, Maintained 0 e CodeReview 0 (estruturais — ver
+  seção v2.1 acima). Nenhum deles é bloqueante: o workflow do Scorecard
+  está presente e verde (A18), e as causas estão documentadas aqui.
 - **Dependabot:** ignorado o major do `eslint` (≥ 10) em
   `.github/dependabot.yml` — o `@typescript-eslint` 8.x não suporta o
   ESLint 10 (o PR #10 do Dependabot quebrava o Lint); revisitar quando

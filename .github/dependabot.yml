@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Cooldown de 7 dias (zizmor: dependabot-cooldown): só propõe a versão
+    # 7 dias após o lançamento — evita quebrar o CI com release recém-saída.
+    # Não afeta atualizações de segurança, que ignoram o cooldown.
+    cooldown:
+      default-days: 7
     # O ESLint 10 (major) não é suportado pelo @typescript-eslint 8.x: o PR
     # do Dependabot que propõe o 10 quebra o Lint. Ignorar o major até sair
     # um @typescript-eslint compatível; revisitar na revisão mensal.
@@ -15,3 +20,5 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7

@@ -56,16 +56,25 @@ simplesmente não existe neste projeto.
    do app. Mitigação: mesmo backup da v2.
 4. **Trivy só cobre dependências conhecidas.** Zero-day em dependência não é
    detectado. Mitigação: Dependabot contínuo + poucas dependências diretas.
-5. **@vitest/mocker — MEDIUM (GHSA-82fw-gwwq-j7x9 e GHSA-qxg6-89mg-rqv8).**
-   Path Traversal / injeção de mock no vitest 3.2.6 (faixa >= 2.1.0,
-   < 4.1.11); o fix exige vitest 4.1.12 (major). Aceito por enquanto: é
-   devDependency (só roda nos testes, nunca no site nem no build de
-   produção) e o audit bloqueante é só alta/crítica, então não trava o
-   CI. Revisitar quando o vitest 4.x for avaliado. Prazo máximo: 31/12/2026 (revisão mensal da baseline).
-6. **Advisories MEDIUM/LOW transitórios de dev (glob, minimatch).** Afetam
-   só a toolchain de build/teste, nunca o bundle; os fixes exigem majors
-   transitórios. Aceito: o audit bloqueante (high+) passa; acompanhamento
-   pelo Dependabot. Inclui GHSA-3g3m-2fjr-6pw4 (glob 11.1.0, MEDIUM, AbortSignal bypass — o Dependabot não abriu alerta para ele; o Scorecard/OSV o lista). Prazo máximo: 31/12/2026 (revisão mensal da baseline).
+5. **@vitest/mocker — CORRIGIDO em 07/12/2026 (correção da baseline v2.3).**
+   Path Traversal / injeção de mock (GHSA-82fw-gwwq-j7x9 e GHSA-qxg6-89mg-rqv8).
+   O vitest subiu de 3.2.6 para 4.1.12 (fix ≥ 4.1.11/4.1.12) com
+   `@vitest/coverage-v8` 4.1.12; 80 testes + lint + typecheck + build
+   verificados localmente antes do envio. O vitest 5.1.2 foi avaliado e
+   descartado: quebra o typecheck (`toBeInTheDocument` não tipado com
+   `@testing-library/jest-dom` 6.9.1). Aguardar re-verificação do Dependabot
+   após o push (alertas #1, #2 e #3 devem fechar).
+6. **Advisories MEDIUM transitórios de dev (glob, minimatch) — abertos.**
+   glob 11.1.0 (GHSA-c6wh-w8c3-cv3g) e minimatch 10.2.6 (GHSA-g3hv-75wg-m249
+   e GHSA-c859-jr93-m5j4), via `vite-plugin-pwa` 1.2.0 → `workbox-build`
+   7.4.1 (só a toolchain de build/teste, nunca o bundle). Os fixes exigem
+   glob 14.0.6 e minimatch 11.0.8, que só chegam com um major do
+   `workbox-build`/`vite-plugin-pwa` que ainda não existe. Aceito: o audit
+   bloqueante (high+) passa; acompanhamento pelo Dependabot. Gatilho de
+   revisita: major do `vite-plugin-pwa`/`workbox-build` que arraste os
+   transitórios. Prazo máximo: 31/12/2026 (revisão mensal da baseline).
+   (Inclui GHSA-3g3m-2fjr-6pw4, que o Dependabot não abriu como alerta; o
+   Scorecard/OSV o lista.)
 
 ## Conformidade — baseline v2.1 (pente fino final 2026-12-06)
 
@@ -97,3 +106,28 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   (continuam `disabled`) — não há padrão customizado definido, então não
   há o que verificar; reavaliar via interface do GitHub se um padrão
   customizado for criado.
+
+## Correção — baseline v2.3 (2026-12-07)
+
+- **A34 (`actions.lock`):** lockfile gerado + job `lockfile` no CI
+  (`gh actions-lock --verify`); `zizmor` 1.33.1 no CI (job `zizmor`,
+  action `zizmorcore/zizmor-action` v0.9.2 fixada por SHA) e local — 0
+  achados após as correções (`persist-credentials: false` em todos os
+  checkouts; permissões do Pages no nível do job).
+- **A21 (teste adversário):** suíte em `src/lib/__tests__/adversarial.test.ts`
+  (37 vetores) + `docs/TESTE-ADVERSARIO.md`, executada localmente.
+- **A26 (plano de incidente):** `docs/INCIDENT-RESPONSE.md` criado.
+- **A25 (SBOM):** job `sbom` no CI (`npm sbom`, CycloneDX, artefato
+  `sbom-cyclonedx`).
+- **Dependabot MEDIUM:** vitest 3.2.6 → 4.1.12 (alertas #1–#3, ver item 5
+  de "Riscos aceitos"); glob/minimatch via `workbox-build` permanecem
+  (ver item 6).
+- **Scorecard (A18):** os alertas SASTID, VulnerabilitiesID e
+  PinnedDependenciesID de 06/12/2026 eram do scan anterior ao pente fino
+  (criados 17:42, antes das correções da noite); re-verificar após o
+  re-run do Scorecard desta correção. Fuzzing, CIIBestPractices,
+  Maintained e CodeReview seguem estruturais (ver seção v2.1 acima).
+- **Dependabot:** ignorado o major do `eslint` (≥ 10) em
+  `.github/dependabot.yml` — o `@typescript-eslint` 8.x não suporta o
+  ESLint 10 (o PR #10 do Dependabot quebrava o Lint); revisitar quando
+  sair o `@typescript-eslint` compatível.

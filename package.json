@@ -18,7 +18,7 @@
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "5.1.2",
-    "@vitest/coverage-v8": "^3.2.6",
+    "@vitest/coverage-v8": "^4.1.12",
     "dexie-react-hooks": "^4.4.0",
     "eslint": "9.39.1",
     "eslint-plugin-react-hooks": "7.1.1",
@@ -29,7 +29,7 @@
     "typescript-eslint": "8.48.1",
     "vite": "^6.4.6",
     "vite-plugin-pwa": "1.2.0",
-    "vitest": "^3.2.6"
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=22.12"
@@ -46,9 +46,5 @@
     "typecheck": "tsc --noEmit"
   },
   "type": "module",
-  "version": "1.0.0",
-  "overrides": {
-    "tinypool": "2.2.0"
-  }
+  "version": "1.0.0"
 }
-

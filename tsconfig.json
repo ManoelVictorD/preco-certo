@@ -26,6 +26,7 @@
   "include": [
     "src",
     "vitest.config.ts",
-    "vite.config.ts"
+    "vite.config.ts",
+    "vitest.setup.ts"
   ]
 }

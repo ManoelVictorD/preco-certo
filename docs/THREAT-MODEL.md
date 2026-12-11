@@ -141,3 +141,10 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   `.github/dependabot.yml` — o `@typescript-eslint` 8.x não suporta o
   ESLint 10 (o PR #10 do Dependabot quebrava o Lint); revisitar quando
   sair o `@typescript-eslint` compatível.
+
+## Canary token (A49)
+
+- **Status: PLANTADA 11/12/2026.** URL: http://canarytokens.com/terms/stuff/fxr8jgkgsgcod0wccko8te17u/post.jsp — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
+- **Como foi plantada:** token do tipo URL gerado em canarytokens.org em 11/12/2026, com o memo `preco-certo-readme`; URL colada no README (seção Segurança) e registrada aqui.
+- **Gatilho de revisita:** se o alerta não chegar num teste de disparo, revisar o token no canarytokens.org.
+- **NUNCA plantar canary do tipo credencial** (chave falsa): ela tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.

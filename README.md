@@ -102,7 +102,7 @@ Multiusuário/login, controle de estoque, pagamento (Pix/cartão), rota de entre
 - CSP via `<meta>` no `index.html`.
 - Dependabot + `npm audit` no CI; Gitleaks com varredura de histórico completo; Trivy nas dependências.
 - Modelo de ameaça em [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md). Para reportar uma vulnerabilidade, veja [`SECURITY.md`](SECURITY.md).
-
+- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/terms/stuff/fxr8jgkgsgcod0wccko8te17u/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 ## Próximos passos / Roadmap (v2)
 
 A v1 é a versão recomendada; as expansões abaixo já estão definidas e documentadas (sem promessa de prazo):

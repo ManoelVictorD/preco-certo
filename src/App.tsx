@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, seedExampleIfEmpty } from './db/db';
+import { db, seedExampleIfEmpty, validIngredients, validOrders, validRecipes } from './db/db';
 import { IngredientesPage } from './pages/Ingredientes';
 import { ReceitasPage } from './pages/Receitas';
 import { PrecificarPage } from './pages/Precificar';
@@ -20,10 +20,10 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('ingredientes');
   const [seeded, setSeeded] = useState(false);
   // useLiveQuery reage a cada escrita no Dexie: sem useEffect, sem refresh manual.
-  const ingredients = useLiveQuery(() => db.ingredientes.orderBy('createdAt').toArray(), []) ?? [];
-  const recipes = useLiveQuery(() => db.receitas.orderBy('createdAt').toArray(), []) ?? [];
+  const ingredients = validIngredients(useLiveQuery(() => db.ingredientes.orderBy('createdAt').toArray(), []) ?? []);
+  const recipes = validRecipes(useLiveQuery(() => db.receitas.orderBy('createdAt').toArray(), []) ?? []);
   const orders =
-    useLiveQuery(() => db.pedidos.orderBy('createdAt').reverse().toArray(), []) ?? [];
+    validOrders(useLiveQuery(() => db.pedidos.orderBy('createdAt').reverse().toArray(), []) ?? []);
 
   async function handleSeed() {
     await seedExampleIfEmpty();

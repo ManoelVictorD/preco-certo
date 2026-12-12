@@ -53,7 +53,7 @@ export type RecipeItemInput = z.infer<typeof recipeItemInputSchema>;
 
 export const recipeInputSchema = z.object({
   fixedCostCents: priceCentsSchema,
-  items: z.array(recipeItemInputSchema).min(1, 'A receita precisa de ao menos 1 ingrediente.'),
+  items: z.array(recipeItemInputSchema).min(1, 'A receita precisa de ao menos 1 ingrediente.').max(100, 'A receita pode ter no máximo 100 ingredientes.'),
   name: nameSchema,
   servings: z
     .number({ error: 'Informe o rendimento.' })
@@ -80,7 +80,7 @@ export const orderInputSchema = z.object({
     .trim()
     .min(1, 'O nome do cliente não pode ficar vazio.')
     .max(MAX_NAME_LENGTH, `O nome pode ter no máximo ${MAX_NAME_LENGTH} caracteres.`),
-  items: z.array(orderItemInputSchema).min(1, 'O pedido precisa de ao menos 1 item.'),
+  items: z.array(orderItemInputSchema).min(1, 'O pedido precisa de ao menos 1 item.').max(100, 'O pedido pode ter no máximo 100 itens.'),
   note: z.string().trim().max(MAX_TEXT_LENGTH).optional().default(''),
 });
 export type OrderInput = z.infer<typeof orderInputSchema>;

@@ -80,7 +80,11 @@ export function itemCostMilliCents(item: RecipeItemInput): number {
   if (!Number.isFinite(item.qtyUsedBase) || item.qtyUsedBase < 0) {
     throw new RangeError('qtyUsedBase deve ser >= 0');
   }
-  return Math.round((priceCents * 1000 * item.qtyUsedBase) / purchaseQtyBase);
+  const result = Math.round((priceCents * 1000 * item.qtyUsedBase) / purchaseQtyBase);
+  if (!Number.isSafeInteger(result)) {
+    throw new RangeError('custo do item acima do limite seguro');
+  }
+  return result;
 }
 
 /**
@@ -124,8 +128,8 @@ export function suggestedPriceCents(costCents: number, marginPercent: number): n
   if (!Number.isInteger(costCents) || costCents < 0) {
     throw new RangeError('costCents deve ser um inteiro >= 0');
   }
-  if (!Number.isFinite(marginPercent) || marginPercent < 0 || marginPercent >= 100) {
-    throw new RangeError('marginPercent deve estar entre 0 (inclusive) e 100 (exclusive)');
+  if (!Number.isFinite(marginPercent) || marginPercent < 0 || marginPercent > 99.99) {
+    throw new RangeError('marginPercent deve estar entre 0 e 99,99');
   }
   if (costCents === 0) return 0;
   const marginBp = Math.round(marginPercent * 100); // pontos-base (30% -> 3000)
@@ -200,6 +204,9 @@ export function orderTotals(lines: OrderLineInput[]): OrderTotals {
     }
     revenueCents += line.unitPriceCents * line.quantity;
     costCents += line.costPerServingCents * line.quantity;
+    if (!Number.isSafeInteger(revenueCents) || !Number.isSafeInteger(costCents)) {
+      throw new RangeError('totais do pedido acima do limite seguro');
+    }
   }
   return { costCents, profitCents: revenueCents - costCents, revenueCents };
 }

@@ -7,7 +7,7 @@ import { Button, Card, Field, inputClassName, Stat } from './ui';
 
 export interface OrderFormData {
   customer: string;
-  items: { recipeId: number; quantity: number; unitPriceCents: number }[];
+  items: { recipeId: number; quantity: number; unitPriceCents: number; recipeName?: string; costPerServingCents?: number }[];
   note: string;
 }
 
@@ -68,7 +68,13 @@ export function OrdersPanel({
     setErrors({});
     setLines((current) => [
       ...current,
-      { quantity: qty, recipeId: selectedRecipe.id as number, unitPriceCents: priceCents },
+      {
+        quantity: qty,
+        recipeId: selectedRecipe.id as number,
+        unitPriceCents: priceCents,
+        recipeName: selectedRecipe.name,
+        costPerServingCents: costsByRecipe.get(selectedRecipe.id as number) ?? 0,
+      },
     ]);
   }
 
@@ -88,10 +94,12 @@ export function OrdersPanel({
     setErrors({});
     onAdd({
       customer: parsed.data.customer,
-      items: parsed.data.items.map((item) => ({
+      items: parsed.data.items.map((item, i) => ({
         quantity: item.quantity,
         recipeId: Number(item.recipeId),
         unitPriceCents: item.unitPriceCents,
+        recipeName: lines[i]?.recipeName,
+        costPerServingCents: lines[i]?.costPerServingCents,
       })),
       note: parsed.data.note,
     });
@@ -125,7 +133,8 @@ export function OrdersPanel({
     for (const order of todays) {
       const totals = orderTotals(
         order.items.map((item) => ({
-          costPerServingCents: costsByRecipe.get(item.recipeId) ?? 0,
+          // Foto do ato da venda; pedido antigo sem foto usa o custo atual.
+          costPerServingCents: item.costPerServingCents ?? costsByRecipe.get(item.recipeId) ?? 0,
           quantity: item.quantity,
           unitPriceCents: item.unitPriceCents,
         })),

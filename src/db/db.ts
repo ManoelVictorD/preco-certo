@@ -6,6 +6,7 @@
  */
 import Dexie, { type EntityTable } from 'dexie';
 import { baseUnitOf, toBaseQuantity, type PurchaseUnit } from '../lib/pricing';
+import { z } from 'zod';
 
 export interface Ingredient {
   id?: number;
@@ -42,6 +43,9 @@ export interface OrderItem {
   quantity: number;
   /** Preço cobrado por porção neste pedido, em centavos. */
   unitPriceCents: number;
+  /** Foto no ato da venda: nome e custo por porção não mudam depois. */
+  recipeName?: string;
+  costPerServingCents?: number;
 }
 
 export interface Order {
@@ -94,61 +98,83 @@ export async function addIngredient(input: {
  * Só insere quando o banco está vazio — nunca apaga nada.
  */
 export async function seedExampleIfEmpty(): Promise<boolean> {
-  const count = await db.ingredientes.count();
-  if (count > 0) return false;
-  const now = Date.now();
-  const leiteId = await db.ingredientes.add({
-    createdAt: now,
-    name: 'Leite condensado',
-    priceCents: 650,
-    purchaseQtyBase: toBaseQuantity(0.395, 'kg'),
-    purchaseUnit: 'kg',
+  return db.transaction('rw', [db.ingredientes, db.receitas], async () => {
+    const count = await db.ingredientes.count();
+    if (count > 0) return false;
+    const now = Date.now();
+    const leiteId = await db.ingredientes.add({
+      createdAt: now, name: 'Leite condensado', priceCents: 650,
+      purchaseQtyBase: toBaseQuantity(0.395, 'kg'), purchaseUnit: 'kg',
+    });
+    const chocolateId = await db.ingredientes.add({
+      createdAt: now, name: 'Chocolate em pó 50%', priceCents: 1890,
+      purchaseQtyBase: toBaseQuantity(0.2, 'kg'), purchaseUnit: 'kg',
+    });
+    const manteigaId = await db.ingredientes.add({
+      createdAt: now, name: 'Manteiga sem sal', priceCents: 1290,
+      purchaseQtyBase: toBaseQuantity(0.2, 'kg'), purchaseUnit: 'kg',
+    });
+    const granuladoId = await db.ingredientes.add({
+      createdAt: now, name: 'Granulado', priceCents: 990,
+      purchaseQtyBase: toBaseQuantity(0.5, 'kg'), purchaseUnit: 'kg',
+    });
+    if (leiteId === undefined || chocolateId === undefined ||
+        manteigaId === undefined || granuladoId === undefined) {
+      throw new Error('Falha ao criar os ingredientes de exemplo.');
+    }
+    await db.receitas.add({
+      createdAt: now, fixedCostCents: 300,
+      items: [
+        { ingredientId: leiteId, quantityUsedBase: 395 },
+        { ingredientId: chocolateId, quantityUsedBase: 40 },
+        { ingredientId: manteigaId, quantityUsedBase: 20 },
+        { ingredientId: granuladoId, quantityUsedBase: 100 },
+      ],
+      name: 'Brigadeiro gourmet', servings: 20,
+    });
+    return true;
   });
-  const chocolateId = await db.ingredientes.add({
-    createdAt: now,
-    name: 'Chocolate em pó 50%',
-    priceCents: 1890,
-    purchaseQtyBase: toBaseQuantity(0.2, 'kg'),
-    purchaseUnit: 'kg',
-  });
-  const manteigaId = await db.ingredientes.add({
-    createdAt: now,
-    name: 'Manteiga sem sal',
-    priceCents: 1290,
-    purchaseQtyBase: toBaseQuantity(0.2, 'kg'),
-    purchaseUnit: 'kg',
-  });
-  const granuladoId = await db.ingredientes.add({
-    createdAt: now,
-    name: 'Granulado',
-    priceCents: 990,
-    purchaseQtyBase: toBaseQuantity(0.5, 'kg'),
-    purchaseUnit: 'kg',
-  });
-  if (
-    leiteId === undefined ||
-    chocolateId === undefined ||
-    manteigaId === undefined ||
-    granuladoId === undefined
-  ) {
-    throw new Error('Falha ao criar os ingredientes de exemplo.');
-  }
-  await db.receitas.add({
-    createdAt: now,
-    fixedCostCents: 300,
-    items: [
-      { ingredientId: leiteId, quantityUsedBase: 395 },
-      { ingredientId: chocolateId, quantityUsedBase: 40 },
-      { ingredientId: manteigaId, quantityUsedBase: 20 },
-      { ingredientId: granuladoId, quantityUsedBase: 100 },
-    ],
-    name: 'Brigadeiro gourmet',
-    servings: 20,
-  });
-  return true;
 }
 
 /** Rótulo da unidade-base para exibir na interface. */
 export function baseUnitLabel(unit: PurchaseUnit): string {
   return baseUnitOf(unit);
+}
+
+// Validação na leitura (A10): registro corrompido/adulterado no
+// IndexedDB é descartado em vez de quebrar o render.
+const ingredientRow = z.object({
+  id: z.number().optional(), name: z.string().max(200),
+  purchaseUnit: z.enum(['kg', 'L', 'un']),
+  purchaseQtyBase: z.number().finite().positive(),
+  priceCents: z.number().int().min(0), createdAt: z.number().finite(),
+});
+const recipeRow = z.object({
+  id: z.number().optional(), name: z.string().max(200),
+  servings: z.number().int().positive().max(10_000),
+  items: z.array(z.object({
+    ingredientId: z.number(), quantityUsedBase: z.number().finite().positive(),
+  })).max(100),
+  fixedCostCents: z.number().int().min(0), createdAt: z.number().finite(),
+});
+const orderRow = z.object({
+  id: z.number().optional(), customer: z.string().max(200),
+  items: z.array(z.object({
+    recipeId: z.number(), quantity: z.number().int().positive().max(10_000),
+    unitPriceCents: z.number().int().min(0),
+    recipeName: z.string().max(200).optional(),
+    costPerServingCents: z.number().int().min(0).optional(),
+  })).max(100),
+  note: z.string().max(500), status: z.enum(['aberto', 'entregue']),
+  createdAt: z.number().finite(),
+});
+
+export function validIngredients(rows: unknown[]): Ingredient[] {
+  return rows.filter((r): r is Ingredient => ingredientRow.safeParse(r).success);
+}
+export function validRecipes(rows: unknown[]): Recipe[] {
+  return rows.filter((r): r is Recipe => recipeRow.safeParse(r).success);
+}
+export function validOrders(rows: unknown[]): Order[] {
+  return rows.filter((r): r is Order => orderRow.safeParse(r).success);
 }

@@ -144,7 +144,9 @@ ressalva documentada abaixo; o restante passa sem ressalva.
 
 ## Canary token (A49)
 
-- **Status: PLANTADA 11/12/2026.** URL: http://canarytokens.com/terms/stuff/fxr8jgkgsgcod0wccko8te17u/post.jsp — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
+- **Status: PLANTADA 11/12/2026.** URL: https://canarytokens.com/terms/stuff/fxr8jgkgsgcod0wccko8te17u/post.jsp — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
 - **Como foi plantada:** token do tipo URL gerado em canarytokens.org em 11/12/2026, com o memo `preco-certo-readme`; URL colada no README (seção Segurança) e registrada aqui.
 - **Gatilho de revisita:** se o alerta não chegar num teste de disparo, revisar o token no canarytokens.org.
 - **NUNCA plantar canary do tipo credencial** (chave falsa): ela tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.
+
+- **A46 (fuzzing):** N/A registrado na auditoria integral de 13/12/2026 — PWA local offline; entrada é formulário validado por schema (Zod), sem parser de arquivo nem chamada de rede com dado do usuário. Se entrar parser de arquivo, descompactação ou API com dado externo, o fuzzing em CI vira obrigatório na mesma passada.

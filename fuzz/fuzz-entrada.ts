@@ -116,9 +116,15 @@ describe('fuzzing da entrada (A46)', () => {
         fc.integer({ max: 10_000, min: 1 }),
         fc.array(line, { maxLength: 100 }),
         (items, fixed, servings, lines) => {
-          const perServing = costPerServingCents(items, fixed, servings);
-          expect(Number.isInteger(perServing)).toBe(true);
-          expect(perServing).toBeGreaterThanOrEqual(0);
+          // Overflow acima do inteiro seguro é fail-closed (RangeError),
+          // nunca custo errado silencioso — desfecho válido do fuzz.
+          try {
+            const perServing = costPerServingCents(items, fixed, servings);
+            expect(Number.isInteger(perServing)).toBe(true);
+            expect(perServing).toBeGreaterThanOrEqual(0);
+          } catch (e) {
+            expect(e).toBeInstanceOf(RangeError);
+          }
           const totals = orderTotals(lines);
           // Receita/custo nunca negativos; lucro pode ser negativo
           // (venda abaixo do custo) mas sempre receita - custo, finito.

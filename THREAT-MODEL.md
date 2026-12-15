@@ -70,3 +70,5 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 38 | Backup/ransomware/restore | N/A | superfície inexistente neste repo (backend/dados) — nunca por improbabilidade |
 | 39 | Log forjado/ausente | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
 | 40 | Licença/acessibilidade/performance | aplicável | controles da baseline + evidência em CI (ver acima) |
+
+> Modelo canônico: este arquivo (raiz). `docs/THREAT-MODEL.md` é cópia histórica — em divergência, vale a raiz (15/12/2026).

@@ -2,8 +2,8 @@
   "dependencies": {
     "@fontsource-variable/fraunces": "5.3.1",
     "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource-variable/montserrat": "^5.3.0",
     "dexie": "4.2.1",
+    "dexie-react-hooks": "^4.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "^4.6.7"
@@ -19,7 +19,6 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
-    "dexie-react-hooks": "^4.4.0",
     "eslint": "9.39.1",
     "eslint-plugin-react-hooks": "7.1.1",
     "fast-check": "^4.11.0",

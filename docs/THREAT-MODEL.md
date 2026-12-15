@@ -150,3 +150,5 @@ ressalva documentada abaixo; o restante passa sem ressalva.
 - **NUNCA plantar canary do tipo credencial** (chave falsa): ela tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.
 
 - **A46 (fuzzing):** N/A registrado na auditoria integral de 13/12/2026 — PWA local offline; entrada é formulário validado por schema (Zod), sem parser de arquivo nem chamada de rede com dado do usuário. Se entrar parser de arquivo, descompactação ou API com dado externo, o fuzzing em CI vira obrigatório na mesma passada.
+
+> Cópia histórica. Modelo canônico: [`../THREAT-MODEL.md`](../THREAT-MODEL.md) (15/12/2026).

@@ -71,3 +71,7 @@ GAPs abertos nesta data (revisado 15/12/2026): Carga, Estresse, Soak, Spike, Pen
   disable-lcd-text, escala 1, colorScheme light, document.fonts.ready),
   baseline regenerada com revisão visual registrada (mesma UI, só
   determinismo de captura), diff local 0,000%, axe 0 graves.
+- Correção CI 16/12, HEAD de design 0ffef92 (não-visual):
+  visual-regression diff 4,499% (UI nova × baseline anterior);
+  baseline regenerada sobre a UI atual com revisão visual registrada,
+  script já endurecido, sem tocar interface; diff local 0,000%, axe 0.

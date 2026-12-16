@@ -46,3 +46,11 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Personalidade onda 3 (16/12/2026): etiqueta de preço — direção própria, fora do esqueleto repetido. */
+body{background-image:radial-gradient(#3f621222 1.2px,transparent 1.3px);background-size:20px 20px}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:10px}
+button,.botao{border-radius:10px}
+header{border-bottom:4px solid #3f6212}
+table{display:block;max-width:100%;overflow-x:auto}

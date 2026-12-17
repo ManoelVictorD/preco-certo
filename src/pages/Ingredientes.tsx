@@ -33,7 +33,7 @@ export function IngredientesPage({
           Sua biblioteca ({ingredients.length})
         </h2>
         {ingredients.length === 0 ? (
-          <p className="text-sm text-ink-soft">
+          <p className="text-sm text-ink-soft" data-estado="vazio">
             Nenhum ingrediente ainda. Cadastre o primeiro ao lado — ou toque em “Carregar exemplo”
             no topo para ver o app funcionando com brigadeiro gourmet.
           </p>

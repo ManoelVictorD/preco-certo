@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <section
-      className={`rounded-2xl border border-line bg-card shadow-[0_2px_12px_rgba(41,37,36,0.06)] ${className}`}
+      className={`rounded-2xl border border-line bg-card p-5 shadow-[0_2px_12px_rgba(41,37,36,0.06)] ${className}`}
     >
       {children}
     </section>
@@ -49,7 +49,7 @@ export function Field({
       {children}
       {hint && !error && <span className="mt-1 block text-xs text-ink-soft">{hint}</span>}
       {error && (
-        <span role="alert" className="mt-1 block text-xs font-semibold text-terra-dark">
+        <span role="alert" data-estado="erro" className="mt-1 block text-xs font-semibold text-terra-dark">
           {error}
         </span>
       )}

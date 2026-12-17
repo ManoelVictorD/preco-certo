@@ -1,0 +1,28 @@
+{
+  "dir": "dist",
+  "base": "/preco-certo/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "baselineDir": "tests/visual-baselines",
+  "maxDiffRatio": 0.045,
+  "settleMs": 1000,
+  "esperarTexto": "Novo ingrediente",
+  "estados": {
+    "bloquear": [
+      "assets/[^/]+\\.js"
+    ],
+    "vazio": {
+      "acoes": [],
+      "esperarTexto": "Nenhum ingrediente ainda"
+    },
+    "erro": {
+      "acoes": [
+        {
+          "clicar": "text=Adicionar ingrediente"
+        }
+      ],
+      "esperarTexto": "Informe"
+    }
+  },
+  "nota": "fechamento 17/12/2026: baselines 1440/768/390 conferidas visualmente; teto diff 4,5% cross-env; axe critical/serious e console-zero reprovam"
+}

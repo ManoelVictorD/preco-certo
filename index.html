@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" lang="pt-BR" lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,7 +24,18 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <title>Preço Certo — preço certo por porção</title>
-  </head>
+  <link rel="stylesheet" href="a11y-elevacao.css">
+<meta property="og:title" content="Preço Certo">
+<meta property="og:description" content="Preço certo por porção para quem vende comida de casa — custo exato, margem e preço sugerido, offline, em pt-BR. PWA.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style data-elevacao-a11y>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
   <body>
     <div id="root"><div class="estado-carregando" data-estado="carregando" role="status" aria-live="polite" aria-busy="true"><span class="estado-carregando-spinner" aria-hidden="true"></span><span>Carregando a sua biblioteca de ingredientes…</span><span class="estado-carregando-barra" aria-hidden="true"></span></div></div>
     <noscript>

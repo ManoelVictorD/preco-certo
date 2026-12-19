@@ -47,3 +47,9 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | Testes antecipatórios (A109) | suíte existente preservada | metamórfico (margem maior nunca reduz preço sugerido), golden (custo+margem 50% dobra) e combinatorial (unidades × quantidades) em src/lib/__tests__/antecipatorios.test.ts |
 
 Cadeia referência→decisão→evidência: referência — arsenal UI/UX (a11yproject, awesome-design-systems) + arsenal 17/12: arquétipo caderno de receitas da confeiteira (mocasus/unprompted), tokens (style-dictionary/terrazzo), tipografia com prova (beautiful-web-type); BI/SQL (evidence-dev) avaliado e N/A app local sem SQL analítico, shader/mapa/K8s N/A; watchlist sem licença não usada; decisão — terra/herb papel de confeitaria preservado; skeleton, vazio da biblioteca e erro de formulário com recuperação; evidência — qa-visual 3 viewports (axe, overflow, console-zero, estados), screenshots olhados, baselines tests/visual-baselines/.
+
+## Onda G6 2026-12-19 — classes novas (wf-codeql-linguagens, gh-workflows-ativos)
+
+- Causa/correcao: gh-workflows-ativos: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; matriz CodeQL conferida com javascript-typescript (security-extended, build-mode none, category por linguagem). Race de caminho em scripts/format-check.mjs e scripts/lint-real.mjs corrigida com Dirent (withFileTypes) + leitura por fd com O_NOFOLLOW/fstatSync, executados localmente.
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.

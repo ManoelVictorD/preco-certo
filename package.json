@@ -29,7 +29,7 @@
     "playwright-core": "1.55.0",
     "pngjs": "7.0.0",
     "tailwindcss": "4.3.5",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "typescript-eslint": "8.48.1",
     "vite": "^6.4.6",
     "vite-plugin-pwa": "2.0.0",

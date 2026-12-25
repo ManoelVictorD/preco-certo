@@ -58,11 +58,11 @@ export function MarginSimulator({
             Preço sugerido
           </p>
           <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-terra">
-            {suggested !== null ? formatBRL(suggested) : '—'}
+            {suggested !== null ? formatBRL(suggested) : '-'}
           </p>
           <p className="mt-0.5 text-xs text-ink-soft">
             {marginValid
-              ? `Margem de ${marginValue}% sobre o preço · lucro de ${suggested !== null ? formatBRL(profitCents(suggested, costCents)) : '—'} por porção`
+              ? `Margem de ${marginValue}% sobre o preço · lucro de ${suggested !== null ? formatBRL(profitCents(suggested, costCents)) : '-'} por porção`
               : 'Informe uma margem válida (0 a 99,99%).'}
           </p>
         </div>
@@ -73,7 +73,7 @@ export function MarginSimulator({
           <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-ink">
             {suggested !== null
               ? `${marginOnPricePercent(suggested, costCents).toFixed(1).replace('.', ',')}%`
-              : '—'}
+              : '-'}
           </p>
           <p className="mt-0.5 text-xs text-ink-soft">O arredondamento para cima pode elevar a margem.</p>
         </div>

@@ -60,7 +60,7 @@ export function ReceitasPage({
                     <div className="text-right">
                       <p className="text-xs uppercase tracking-wider text-ink-soft">Custo/porção</p>
                       <p className="font-display text-xl font-extrabold tabular-nums text-herb">
-                        {cost !== null ? formatBRL(cost) : '—'}
+                        {cost !== null ? formatBRL(cost) : '-'}
                       </p>
                     </div>
                   </div>

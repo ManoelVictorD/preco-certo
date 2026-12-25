@@ -242,7 +242,7 @@ export function OrdersPanel({
                 return (
                   <li key={index} className="flex justify-between gap-2 rounded-lg border border-line bg-paper px-3 py-2">
                     <span>
-                      {line.quantity}× {recipe?.name ?? 'Receita'} — {formatBRL(line.unitPriceCents)}{' '}
+                      {line.quantity}× {recipe?.name ?? 'Receita'}, {formatBRL(line.unitPriceCents)}{' '}
                       cada
                     </span>
                     <span className="font-semibold text-herb tabular-nums">

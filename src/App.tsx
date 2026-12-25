@@ -46,7 +46,7 @@ export default function App() {
               Preço <span className="text-terra">Certo</span>
             </h1>
             <p className="text-sm text-ink-soft">
-              O preço certo de cada porção — custo exato, margem e lucro, offline.
+              O preço certo de cada porção, custo exato, margem e lucro, offline.
             </p>
           </div>
           {ingredients.length === 0 && (
@@ -56,7 +56,7 @@ export default function App() {
           )}
           {seeded && (
             <p role="status" className="text-sm font-semibold text-herb">
-              Exemplo carregado — veja na aba Precificar.
+              Exemplo carregado, veja na aba Precificar.
             </p>
           )}
         </div>
@@ -99,7 +99,7 @@ export default function App() {
 
       <footer className="mx-auto max-w-5xl px-4 pb-8 text-center text-xs text-ink-soft">
         <p>
-          Seus dados ficam só neste aparelho — nada é enviado para nenhum servidor. Funciona sem
+          Seus dados ficam só neste aparelho, nada é enviado para nenhum servidor. Funciona sem
           internet depois do primeiro carregamento.
         </p>
         <p className="mt-1">

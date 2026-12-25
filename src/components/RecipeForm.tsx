@@ -149,7 +149,7 @@ export function RecipeForm({
         <Field
           label="Custo fixo da receita (R$)"
           error={errors.fixedCostCents}
-          hint="Gás, energia, embalagem — tudo que não é ingrediente."
+          hint="Gás, energia, embalagem, tudo que não é ingrediente."
         >
           <input
             className={inputClassName}

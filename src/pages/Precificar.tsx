@@ -49,7 +49,7 @@ export function PrecificarPage({
       {!recipe && recipes.length === 0 && (
         <Card>
           <p className="text-sm text-ink-soft">
-            Cadastre uma receita primeiro — ou toque em “Carregar exemplo” no topo para ver o app
+            Cadastre uma receita primeiro, ou toque em “Carregar exemplo” no topo para ver o app
             funcionando com brigadeiro gourmet.
           </p>
         </Card>

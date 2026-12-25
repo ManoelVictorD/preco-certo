@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         background_color: '#FAF6F0',
         description:
-          'Preço certo por porção para quem vende comida de casa — custo exato, margem e preço sugerido, offline, em pt-BR.',
+          'Preço certo por porção para quem vende comida de casa, custo exato, margem e preço sugerido, offline, em pt-BR.',
         display: 'standalone',
         icons: [
           {

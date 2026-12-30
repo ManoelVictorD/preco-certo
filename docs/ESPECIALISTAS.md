@@ -35,3 +35,29 @@ Divergência resolve-se por evidência/critério da disciplina, nunca média.
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `8cfcc61d4982` (`8cfcc61d49820ae30caefbc966d7053b10fd34a4`) e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo G da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: feature toggles com ciclo de vida ou N/A nomeado justificado por superfície, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 em cada classe obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados com valores estimados próprios deste repo, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável e teste de porta falsa com hipótese, limiar definido antes, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada de 2026-12-30, práticas novas ESP-08 a ESP-14 (A196)
+
+Base relida no remoto antes da edição: `f372ac1d13cecc2042da27de2d2a4186d070b389`. Produto em questão:
+precificação por porção para quem vende comida de casa. Vereditos desta passada, só destas sete práticas:
+
+| Prática | Veredito |
+| --- | --- |
+| ESP-08 | N/A |
+| ESP-09 | N/A |
+| ESP-10 | N/A |
+| ESP-11 | N/A |
+| ESP-12 | PASSA |
+| ESP-13 | PASSA |
+| ESP-14 | PASSA |
+
+Quem vende comida de casa decide preço com custo e margem interagindo, então o modelo de pares cruza custo da porção em centavos, margem desejada e preço de venda candidato: o oráculo exige preço sugerido sempre arredondado para cima, margem real nunca acima da desejada por erro de arredondamento e lucro coerente com a simulação em cada caso. Par inviável declarado: margem de 100% ou mais fica fora, porque preço igual a custo dividido por zero não é preço, é erro de entrada que a função recusa. O docs/DESKTOP.md é molde de referência, não aplicativo entregue: não existe binário macOS, assinatura ou entitlement neste repositório, e o mesmo vale para dispositivo IoT, que nunca fez parte do produto. Sem rota web ou API servida, adulteração de método não tem superfície, e sem processo residente o alerta de queima vira decisão com números e gatilho no SLO. O dado pessoal é o que a vendedora anota no próprio aparelho, receita, pedido e nome de cliente, e o sigilo depois de encerrar o uso, incluindo cópia exportada e aparelho trocado, ficou escrito no PRIVACY.md.
+
+A análise de causa raiz ficou operacional no SECURITY.md, com registro
+semeado pela correção confirmada de 2026-12-25 e processo de padrão,
+busca de semelhante da mesma classe e atualização do processo. O teste
+novo desta passada roda na suíte do repositório e mede a cobertura de
+pares em vez de apenas afirmar que ela existe. Fonte das práticas:
+baseline A196, com Apple Developer Documentation, NCSC, Google SRE
+Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
+LGPD artigo 47 e NIST SP 800-142.

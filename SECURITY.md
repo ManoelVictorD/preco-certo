@@ -46,3 +46,23 @@ Se uma vulnerabilidade ou incidente for encontrado neste projeto:
 5. **Registrar:** anotar o ocorrido e a correção no THREAT-MODEL
    (`docs/THREAT-MODEL.md`) — o que aconteceu, o que foi feito e o que
    impede que aconteça de novo.
+
+## Análise de causa raiz de vulnerabilidade (SSDF RV.3), 2026-12-30
+
+Registro vivo deste repositório. Toda vulnerabilidade confirmada entra
+aqui com sintoma, causa raiz além do sintoma, correção, busca de
+semelhante da mesma classe no restante do código e mudança de processo
+quando a causa puder voltar. As causas são relidas em conjunto a cada
+rotação de especialistas em busca de padrão, e padrão encontrado vira
+trava mecânica ou item de checklist, nunca só recomendação.
+
+Primeiro registro, confirmado em 2026-12-25 no commit
+`3b69989`: verificadores do repositório abriam URL sem restringir
+o esquema, alerta dynamic-urllib. Causa raiz: o código de verificação
+confiava na URL de entrada e não tinha lista de esquemas permitidos,
+porque nasceu como ferramenta interna e a fronteira de confiança não foi
+nomeada. Correção: abridor restrito a HTTP e HTTPS. Busca de semelhante
+nesta passada: varredura de abridores de URL e chamadas de rede em
+scripts e src, sem outro abridor irrestrito encontrado. Processo
+atualizado: verificador novo que busca rede declara esquemas permitidos
+antes da primeira requisição.

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, seedExampleIfEmpty, validIngredients, validOrders, validRecipes } from './db/db';
 import { IngredientesPage } from './pages/Ingredientes';
@@ -18,6 +18,12 @@ const TABS: { id: Tab; label: string }[] = [
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('ingredientes');
+  // ESP-16 (WCAG 2.4.2): titulo proprio por aba, sem nome de receita
+  // nem de pedido; a aba do navegador nao expoe o cardapio de ninguem.
+  useEffect(() => {
+    const rotulo = TABS.find((t) => t.id === tab)?.label ?? 'Preço Certo';
+    document.title = `${rotulo} | Preço Certo`;
+  }, [tab]);
   const [seeded, setSeeded] = useState(false);
   // useLiveQuery reage a cada escrita no Dexie: sem useEffect, sem refresh manual.
   const ingredients = validIngredients(useLiveQuery(() => db.ingredientes.orderBy('createdAt').toArray(), []) ?? []);

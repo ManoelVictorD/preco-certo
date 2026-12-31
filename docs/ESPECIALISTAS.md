@@ -61,3 +61,24 @@ pares em vez de apenas afirmar que ela existe. Fonte das práticas:
 baseline A196, com Apple Developer Documentation, NCSC, Google SRE
 Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
 LGPD artigo 47 e NIST SP 800-142.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+Quem precifica brigadeiro e marmita decide o sustento do mês nesta
+tela. Aba sem título próprio confunde quem volta pelo histórico do
+navegador, e dependência vulnerável que entra sem revisão vira risco
+para o dado guardado no aparelho. Hoje as sete práticas foram
+conferidas contra esse uso real.
+
+| Prática | Veredito | Evidência |
+|---|---|---|
+| ESP-15 | N/A | Interface sem imagem de conteúdo; raster só em ícone do manifesto e baseline visual, em `index.html`, `src/` e `public/` |
+| ESP-16 | PASSA | Cada aba, ingredientes, receitas, precificar e pedidos, põe título próprio via `useEffect` em `src/App.tsx`, sem nome de receita ou pedido |
+| ESP-17 | PASSA | O QA visual avisa pelo nome quando a navegação com rede bloqueada falha, e o conferidor de links justifica o arquivo ilegível no lugar |
+| ESP-18 | PASSA | `.env.example` criado com as variáveis de QA e carga sem valor real; o `.gitignore` já barrava `.env` e variantes com exceção do exemplo |
+| ESP-19 | PASSA | Faltava o piso de severidade: o dependency review do `ci.yml` ganhou `fail-on-severity: high`, mantidos o gatilho só em pull request e a action por SHA |
+| ESP-20 | PASSA | `docs/SLO.md` chama pessoa só com página quebrada ou calculando errado e correção ao alcance |
+| ESP-21 | N/A | Custo por porção é aritmética determinística sobre o cadastro local; não há treino nem modelo servido em `src/lib/` |
+
+A correção do ESP-19 foi a única mudança em workflow; nenhum gate foi
+afrouxado para acomodá-la.
